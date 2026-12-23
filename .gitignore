@@ -1,1 +1,5 @@
+# Ignore dependency
+node_modules/
 
+# Wrangler local state, cache, and build artifact
+.wrangler/
