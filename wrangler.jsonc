@@ -4,6 +4,10 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-22",
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "previews": {
+    "kv_namespaces": [{ "binding": "CACHE", "id": "bce000ba661b4cc690228d2f07739cbb" }],
+    "d1_databases": [{ "binding": "DB", "database_name": "weather-db-staging", "database_id": "07b78b4f-38a0-41d5-b7a7-e79c166f1b91" }]
+  },
   "env": {
     "staging": {
       "kv_namespaces": [{ "binding": "CACHE", "id": "bce000ba661b4cc690228d2f07739cbb" }],
