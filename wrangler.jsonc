@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "weather-app",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-22",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "env": {
+    "staging": {
+      "kv_namespaces": [{ "binding": "CACHE", "id": "bce000ba661b4cc690228d2f07739cbb" }],
+      "d1_databases": [{ "binding": "DB", "database_name": "weather-db-staging", "database_id": "07b78b4f-38a0-41d5-b7a7-e79c166f1b91" }],
+      "triggers": { "crons": [] }
+    },
+    "production": {
+      "name": "weather-app",
+      "kv_namespaces": [{ "binding": "CACHE", "id": "ac4121601eda479081b15d8e32aec3e9" }],
+      "d1_databases": [{ "binding": "DB", "database_name": "weather-db-production", "database_id": "5cb0967a-de1a-4caf-8acf-9696429e7719" }],
+      "triggers": { "crons": [] }
+    }
+  }
+}
