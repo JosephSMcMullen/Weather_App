@@ -1,0 +1,22 @@
+name: Commit names
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  commit-names:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Every commit starts with a KAN ticket number
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          bad=$(git log --no-merges --format=%s "$BASE..$HEAD" | grep -Ev '^KAN-[0-9]+[: ]' || true)
+          if [ -n "$bad" ]; then
+            echo "Start each commit message with KAN-<number>, for example 'KAN-9: build the page'. Fix these:"
+            echo "$bad"
+            exit 1
+          fi
